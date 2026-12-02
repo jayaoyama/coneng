@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mind map: from Sellars to AI moral status</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F7F6F2; --ink:#22262E; --ink-soft:#5C616B; --rule:#D9D6CE;
+    --node:#FFFFFF; --node-edge:#C9C5BB;
+    --hub:#E9E6F8; --hub-edge:#5B4BC8; --accent:#5B4BC8;
+    --link:#1F8A78; --ghost:#9A9EA6; --ghost-fill:#F0EFEA;
+    --center:#22262E; --center-text:#F7F6F2;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#15181F; --ink:#ECEBE6; --ink-soft:#A7AAB2; --rule:#2B303A;
+      --node:#1E222B; --node-edge:#3A3F4B;
+      --hub:#2A2650; --hub-edge:#9B8CFF; --accent:#9B8CFF;
+      --link:#4FC3AE; --ghost:#6E737D; --ghost-fill:#1A1D24;
+      --center:#ECEBE6; --center-text:#15181F;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#15181F; --ink:#ECEBE6; --ink-soft:#A7AAB2; --rule:#2B303A;
+    --node:#1E222B; --node-edge:#3A3F4B;
+    --hub:#2A2650; --hub-edge:#9B8CFF; --accent:#9B8CFF;
+    --link:#4FC3AE; --ghost:#6E737D; --ghost-fill:#1A1D24;
+    --center:#ECEBE6; --center-text:#15181F;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.5}
+  header{max-width:72ch;margin:0 auto;padding:2.5rem 1.25rem 1rem}
+  h1{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(1.7rem,3.5vw,2.5rem);line-height:1.15;margin:0 0 .6rem;letter-spacing:-.01em}
+  header p{margin:0;color:var(--ink-soft);max-width:60ch}
+  .legend{display:flex;flex-wrap:wrap;gap:1rem 1.6rem;max-width:72ch;margin:1.25rem auto 0;padding:0 1.25rem;font-size:.95rem;color:var(--ink-soft)}
+  .legend span{display:inline-flex;align-items:center;gap:.5rem}
+  .legend svg{width:38px;height:14px;overflow:visible}
+  .map-wrap{overflow-x:auto;margin:1.25rem 0 0;padding:0 1rem 1rem;-webkit-overflow-scrolling:touch}
+  .map-wrap svg{display:block;min-width:1000px;width:100%;max-width:1500px;height:auto;margin:0 auto}
+  .map-wrap text{font-family:"Source Sans 3",system-ui,sans-serif}
+  section{max-width:72ch;margin:0 auto;padding:1.5rem 1.25rem 2.5rem;border-top:1px solid var(--rule)}
+  h2{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:1.4rem;margin:0 0 1rem}
+  ol.path{margin:0;padding-left:0;list-style:none;counter-reset:step}
+  ol.path li{position:relative;padding:.35rem 0 .35rem 2.6rem;counter-increment:step;border-left:2px solid var(--rule);margin-left:.9rem}
+  ol.path li::before{content:counter(step);position:absolute;left:-1rem;top:.45rem;width:1.9rem;height:1.9rem;border-radius:50%;
+    background:var(--hub);border:2px solid var(--hub-edge);color:var(--ink);font-weight:600;font-size:.85rem;display:grid;place-items:center}
+  ol.path li b{font-weight:600}
+  ol.path li .back{color:var(--link);font-size:.92rem}
+  ul.threads{margin:0;padding-left:1.1rem}
+  ul.threads li{margin:.4rem 0}
+  ul.threads b{font-weight:600}
+  .quiet{color:var(--ink-soft);font-size:.95rem}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>From the manifest image to AI moral status</h1>
+  <p>A map of one conversation. Hubs are numbered in the order we reached them; teal lines are connections we drew ourselves, dashed grey lines lead to ideas we didn't get to but which bear on the same knot.</p>
+</header>
+
+<div class="legend">
+  <span><svg viewBox="0 0 38 14"><line x1="1" y1="7" x2="37" y2="7" stroke="var(--node-edge)" stroke-width="2"/></svg>branch of a topic</span>
+  <span><svg viewBox="0 0 38 14"><line x1="1" y1="7" x2="37" y2="7" stroke="var(--link)" stroke-width="2.4"/></svg>connection we discussed</span>
+  <span><svg viewBox="0 0 38 14"><line x1="1" y1="7" x2="37" y2="7" stroke="var(--ghost)" stroke-width="2" stroke-dasharray="5 4"/></svg>connection not covered</span>
+  <span><svg viewBox="0 0 38 14"><circle cx="19" cy="7" r="6" fill="var(--hub)" stroke="var(--hub-edge)" stroke-width="2"/></svg>numbered = order discussed</span>
+</div>
+
+<div class="map-wrap" id="map"></div>
+
+<section>
+  <h2>The path we took</h2>
+  <ol class="path">
+    <li><b>Sellars.</b> Manifest vs scientific image; rival frameworks with ontological commitments, not just lay vs technical vocabulary. Fish taxonomy is revision <i>within</i> science, not the clash. Stereoscopic fusion is philosophical work, not trickle-down or science communication.</li>
+    <li><b>Shevlin.</b> Public attributions of AI consciousness will outrun the science, and consciousness science can't push back. <span class="back">Back to 1:</span> the manifest image expanding its category of persons without the scientific image getting a vote.</li>
+    <li><b>Values in theory choice.</b> Kuhn/Longino: values decide where evidence underdetermines. You pushed that Shevlin's "vacuum" is just the extreme end of the same spectrum; I conceded, holding only that a different constituency is doing the weighing.</li>
+    <li><b>Essentially contested concepts.</b> Gender as the model. Lessons: concepts fracture into precise sub-concepts; the moral question detaches from the metaphysical one; persistent contestation isn't failure.</li>
+    <li><b>Wicked problems.</b> Rittel &amp; Webber: no definitive formulation, no stopping rule, no trial and error. Politicisation tracks stakes, not underdetermination; AI has both at once, with mixed commercial incentives and a public reshaped by the products it judges.</li>
+    <li><b>Keeling &amp; Street §5.3.</b> Relational views as conferred status (Coeckelbergh's performative ascription); "facing the other"; the revisionary/descriptive fork; subjective, contingent, arbitrary; the reference-class and individual-vs-society problems; Hayles, Søraker, Otto's notebook. Verdict: relationality is necessary for realising welfare, not its ground. <span class="back">Back to 2:</span> facing looks like Shevlin's behaviourist resolution.</li>
+    <li><b>The mixed view.</b> Consciousness sets the candidate pool, relations modulate. Your defence: descriptive accuracy about plural moral reasoning. <span class="back">Back to 1:</span> if practices constitute concepts, that's Sellars, but reform gets hard to describe.</li>
+    <li><b>The sex/gender parallel.</b> If sex was already gendered, is consciousness already moralised? Consciousness and status may be co-defined, but that's a contingent claim about inquiry, not an entailment. Normative charge arrives openly post-2017, though earlier philosophy of mind carried implicit norms about whose mind counts.</li>
+    <li><b>Faceability bias.</b> Charismatic megafauna: what can wear a face at all is a perceptual bias laundered into a moral criterion. Chatbots are engineered to be faceable.</li>
+    <li><b>Pressing the relational view.</b> Token vs type is constitutive for relational accounts, epistemic for intrinsic ones. "Humanity defined relationally" and "capacities as mere enablers" both keep the same dependence structure, so the dispute may be verbal. Patients vs agents. Speech acts have felicity conditions, so performativity needn't collapse into relativism; conventionalism then needs a story about authority, ending in negotiated practice.</li>
+    <li><b>Where it lands.</b> Foundational tracebacks are commitments, not refutations. No decisive ground: consciousness, sentience, agency, relations. Risk is theory-laden too; over- and under-attribution can only be held in view, not priced. Overlap across theories is thin exactly where AI sits and the theories aren't independent. Vague concept meets vague object.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Threads we didn't pull</h2>
+  <p class="quiet">These are the dashed nodes on the map: adjacent literature that would have entered the conversation if it had gone on.</p>
+  <ul class="threads">
+    <li><b>Dennett's intentional stance</b> is the direct heir of Sellars's person-framework and would sharpen what "adopting the scientific image" leaves untouched.</li>
+    <li><b>Wittgenstein on other minds and the Turing test</b> are the older behaviourist resolutions Shevlin's title is nodding at.</li>
+    <li><b>Douglas on inductive risk</b> extends values-in-theory-choice to the standards of evidence themselves, which is exactly your weighing point.</li>
+    <li><b>Haslanger's ameliorative analysis</b> asks what we want a contested concept <i>for</i>, a natural next step after fracturing.</li>
+    <li><b>Birch's precautionary framework</b> is the main worked attempt to act on sentience under wicked-problem uncertainty.</li>
+    <li><b>Levinas's "face" and care ethics</b> are the roots Coeckelbergh is drawing on; his critics tend to skip the original.</li>
+    <li><b>Austin and Searle</b> supply the felicity-condition machinery your defence of performativity needs.</li>
+    <li><b>Singer's expanding circle</b> is the classic intrinsic-properties answer to charismatic megafauna.</li>
+    <li><b>Parfit and Schwitzgebel on individuation</b> address the "which system?" question that both relational and intrinsic accounts hit.</li>
+    <li><b>Rawls's overlapping consensus and MacAskill on moral uncertainty</b> are the two standard treatments of the intertheoretic comparison problem you raised.</li>
+  </ul>
+</section>
+
+<script>
+(function(){
+  const W=1500,H=1080; const VB='-40 -10 1600 1110';
+  const cx=750,cy=540;
+  // kinds: center, hub, leaf, ghost
+  const N={
+    c:{x:cx,y:cy,kind:'center',lines:['AI consciousness','& moral status']},
+
+    // 1 Sellars (top-left)
+    h1:{x:265,y:200,kind:'hub',n:1,lines:['Sellars: manifest vs','scientific image']},
+    l1a:{x:110,y:95,kind:'leaf',lines:['frameworks with','ontological stakes']},
+    l1b:{x:300,y:70,kind:'leaf',lines:['fish taxonomy is','revision within science']},
+    l1c:{x:100,y:245,kind:'leaf',lines:['stereoscopic fusion']},
+    l1d:{x:130,y:335,kind:'leaf',lines:['trickle-down ("stress")','vs active philosophy']},
+    g1:{x:380,y:150,kind:'ghost',lines:['Dennett:','intentional stance']},
+
+    // 2 Shevlin (top)
+    h2:{x:600,y:150,kind:'hub',n:2,lines:["Shevlin: Behaviourism's","Revenge"]},
+    l2a:{x:560,y:40,kind:'leaf',lines:['public attributions','outrun the science']},
+    l2b:{x:760,y:70,kind:'leaf',lines:['manifest image expands','the category "person"']},
+    g2:{x:660,y:265,kind:'ghost',lines:['Wittgenstein / Turing:','other minds']},
+
+    // 3 Values in theory choice (top-right)
+    h3:{x:930,y:170,kind:'hub',n:3,lines:['values in theory choice']},
+    l3a:{x:960,y:60,kind:'leaf',lines:['Kuhn, Longino:','underdetermination']},
+    l3b:{x:1090,y:110,kind:'leaf',lines:['vacuum vs','tipping a balance']},
+    g3:{x:1030,y:275,kind:'ghost',lines:['Douglas:','inductive risk']},
+
+    // 4 Contested concepts (right-upper)
+    h4:{x:1230,y:240,kind:'hub',n:4,lines:['essentially contested','concepts (gender)']},
+    l4a:{x:1420,y:150,kind:'leaf',lines:['concepts fracture']},
+    l4b:{x:1470,y:290,kind:'leaf',lines:['moral question detaches','from metaphysics']},
+    g4:{x:1400,y:365,kind:'ghost',lines:['Haslanger:','ameliorative analysis']},
+
+    // 5 Wicked problems (right)
+    h5:{x:1240,y:470,kind:'hub',n:5,lines:['wicked problems']},
+    l5a:{x:1430,y:460,kind:'leaf',lines:['no stopping rule,','no trial and error']},
+    l5b:{x:1430,y:560,kind:'leaf',lines:['politicisation tracks','stakes, not evidence']},
+    l5c:{x:1235,y:600,kind:'leaf',lines:['mixed commercial','incentives']},
+    g5:{x:1420,y:665,kind:'ghost',lines:['Birch: precautionary','framework']},
+
+    // 6 Keeling & Street (bottom-right)
+    h6:{x:1090,y:760,kind:'hub',n:6,lines:['Keeling & Street §5.3:','relational views']},
+    l6a:{x:1250,y:830,kind:'leaf',lines:['Coeckelbergh: status','conferred by speech act']},
+    l6b:{x:1120,y:900,kind:'leaf',lines:['"facing the other"']},
+    l6c:{x:1340,y:940,kind:'leaf',lines:['subjective, contingent,','arbitrary']},
+    l6d:{x:950,y:930,kind:'leaf',lines:['Søraker, Hayles:','co-realised capacities']},
+    l6e:{x:1120,y:1010,kind:'leaf',lines:['verdict: necessary,','not the ground']},
+    g6:{x:1350,y:1030,kind:'ghost',lines:['Levinas, care ethics']},
+
+    // 7 Mixed view (bottom)
+    h7:{x:730,y:820,kind:'hub',n:7,lines:['the mixed view']},
+    l7a:{x:740,y:950,kind:'leaf',lines:['intrinsic sets the pool,','relations modulate']},
+    l7b:{x:560,y:940,kind:'leaf',lines:['"why both?" — plural','moral reasoning']},
+
+    // 8 Sex/gender parallel (bottom-left)
+    h8:{x:400,y:760,kind:'hub',n:8,lines:['is consciousness','already moralised?']},
+    l8a:{x:240,y:870,kind:'leaf',lines:['Fausto-Sterling, Butler:','sex was already gender']},
+    l8b:{x:400,y:1000,kind:'leaf',lines:['co-definition ≠','entailment']},
+    l8c:{x:200,y:990,kind:'leaf',lines:['post-2017 charge vs','implicit "whose mind?"']},
+
+    // 9 Faceability bias (left-lower)
+    h9:{x:230,y:640,kind:'hub',n:9,lines:['faceability bias']},
+    l9a:{x:95,y:700,kind:'leaf',lines:['charismatic','megafauna']},
+    l9b:{x:100,y:810,kind:'leaf',lines:['chatbots engineered','to be faceable']},
+    g9:{x:110,y:585,kind:'ghost',lines:["Singer's","expanding circle"]},
+
+    // 10 Pressing the relational view (left)
+    h10:{x:310,y:480,kind:'hub',n:10,lines:['pressing the','relational view']},
+    l10a:{x:100,y:395,kind:'leaf',lines:['token vs type']},
+    l10b:{x:470,y:600,kind:'leaf',lines:['capacities as enablers:','a verbal dispute?']},
+    l10c:{x:110,y:515,kind:'leaf',lines:['patients vs agents']},
+    l10d:{x:470,y:430,kind:'leaf',lines:['felicity conditions →','conventionalism →','negotiated practice']},
+    g10:{x:95,y:440,kind:'ghost',lines:['Parfit, Schwitzgebel:','individuation']},
+    g10b:{x:540,y:300,kind:'ghost',lines:['Austin, Searle']},
+
+    // 11 Where it lands (center-right, low)
+    h11:{x:1020,y:580,kind:'hub',n:11,lines:['where it lands']},
+    l11a:{x:900,y:450,kind:'leaf',lines:['commitments,','not refutations']},
+    l11b:{x:1080,y:690,kind:'leaf',lines:['over- vs under-','attribution']},
+    l11c:{x:830,y:680,kind:'leaf',lines:['overlap is thin,','theories not independent']},
+    g11:{x:1210,y:355,kind:'ghost',lines:['Rawls, MacAskill:','comparing theories']},
+  };
+
+  const tree=[
+    ['c','h1'],['c','h2'],['c','h3'],['c','h4'],['c','h5'],['c','h6'],['c','h7'],['c','h8'],['c','h9'],['c','h10'],['c','h11'],
+    ['h1','l1a'],['h1','l1b'],['h1','l1c'],['h1','l1d'],
+    ['h2','l2a'],['h2','l2b'],
+    ['h3','l3a'],['h3','l3b'],
+    ['h4','l4a'],['h4','l4b'],
+    ['h5','l5a'],['h5','l5b'],['h5','l5c'],
+    ['h6','l6a'],['h6','l6b'],['h6','l6c'],['h6','l6d'],['h6','l6e'],
+    ['h7','l7a'],['h7','l7b'],
+    ['h8','l8a'],['h8','l8b'],['h8','l8c'],
+    ['h9','l9a'],['h9','l9b'],
+    ['h10','l10a'],['h10','l10b'],['h10','l10c'],['h10','l10d'],
+    ['h11','l11a'],['h11','l11b'],['h11','l11c'],
+  ];
+  // connections we drew in conversation
+  const links=[
+    ['l2b','h1'],        // manifest image expanding persons
+    ['h2','l3b'],        // vacuum vs tipping
+    ['h4','h5'],         // contested → wicked
+    ['h5','l11b'],       // wicked → risk held in view
+    ['l6b','h2'],        // facing = behaviourist resolution
+    ['l6d','h7'],        // Søraker ≈ mixed view
+    ['h7','l1d'],        // practices constitute concepts (Sellars)
+    ['h8','h4'],         // sex/gender parallel
+    ['l8b','l11c'],      // theories not independent (Butler worry)
+    ['h9','l6b'],        // faceability vs facing
+    ['h10','h6'],        // pressing relational view
+    ['l10d','l6a'],      // felicity conditions vs speech act
+    ['l11a','h3'],       // commitments vs values
+  ];
+  const ghosts=[
+    ['h1','g1'],['h2','g2'],['h3','g3'],['h4','g4'],['h5','g5'],['h6','g6'],
+    ['l9a','g9'],['l10a','g10'],['l10d','g10b'],['l11c','g11'],
+  ];
+
+  const est=(n)=>{
+    const longest=Math.max(...n.lines.map(l=>l.length));
+    const fs=n.kind==='center'?20:n.kind==='hub'?16:13.5;
+    const w=Math.ceil(longest*fs*0.52)+(n.kind==='hub'?52:26);
+    const h=n.lines.length*(fs*1.3)+(n.kind==='center'?26:16);
+    return {w,h,fs};
+  };
+  for(const k in N){Object.assign(N[k],est(N[k]));}
+
+  const edge=(a,b)=>{
+    // straight-ish path with slight curve
+    const A=N[a],B=N[b];
+    const mx=(A.x+B.x)/2, my=(A.y+B.y)/2;
+    const dx=B.x-A.x, dy=B.y-A.y;
+    const k=0.12;
+    const px=mx - dy*k, py=my + dx*k;
+    return `M${A.x},${A.y} Q${px},${py} ${B.x},${B.y}`;
+  };
+
+  let s=`<svg viewBox="${VB}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mind map of the conversation from Sellars to AI moral status">`;
+  s+=`<g fill="none" stroke-linecap="round">`;
+  for(const [a,b] of tree){ s+=`<path d="${edge(a,b)}" stroke="var(--node-edge)" stroke-width="${a==='c'?2.4:1.6}"/>`; }
+  for(const [a,b] of ghosts){ s+=`<path d="${edge(a,b)}" stroke="var(--ghost)" stroke-width="1.6" stroke-dasharray="6 5"/>`; }
+  for(const [a,b] of links){ s+=`<path d="${edge(a,b)}" stroke="var(--link)" stroke-width="2.2" opacity=".9"/>`; }
+  s+=`</g>`;
+
+  const order=Object.keys(N).sort((p,q)=>{
+    const r={ghost:0,leaf:1,hub:2,center:3}; return r[N[p].kind]-r[N[q].kind];
+  });
+  for(const k of order){
+    const n=N[k]; const x=n.x-n.w/2, y=n.y-n.h/2;
+    let fill,stroke,color,sw=1.4,rx=8,dash='';
+    if(n.kind==='center'){fill='var(--center)';stroke='var(--center)';color='var(--center-text)';rx=14;sw=2;}
+    else if(n.kind==='hub'){fill='var(--hub)';stroke='var(--hub-edge)';color='var(--ink)';rx=10;sw=2;}
+    else if(n.kind==='leaf'){fill='var(--node)';stroke='var(--node-edge)';color='var(--ink)';}
+    else {fill='var(--ghost-fill)';stroke='var(--ghost)';color='var(--ink-soft)';dash=' stroke-dasharray="5 4"';}
+    s+=`<g data-node="${k}"><rect x="${x}" y="${y}" width="${n.w}" height="${n.h}" rx="${rx}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"${dash}/>`;
+    const tx=n.kind==='hub'?n.x+12:n.x;
+    const lh=n.fs*1.3; const ty=n.y - ((n.lines.length-1)*lh)/2;
+    n.lines.forEach((ln,i)=>{
+      s+=`<text x="${tx}" y="${ty+i*lh}" text-anchor="middle" dominant-baseline="middle" font-size="${n.fs}" font-weight="${n.kind==='leaf'||n.kind==='ghost'?400:600}" fill="${color}" ${n.kind==='ghost'?'font-style="italic"':''}>${ln.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</text>`;
+    });
+    if(n.kind==='hub'){
+      s+=`<circle class="badge" cx="${x+2}" cy="${y+2}" r="15" fill="var(--paper)" stroke="var(--hub-edge)" stroke-width="2"/>`;
+      s+=`<text class="badge-t" x="${x+2}" y="${y+2.5}" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="600" fill="var(--accent)">${n.n}</text>`;
+    }
+    s+=`</g>`;
+  }
+  s+=`</svg>`;
+  document.getElementById('map').innerHTML=s;
+  // second pass: fit each box to its real rendered text width
+  document.querySelectorAll('#map g[data-node]').forEach(g=>{
+    const n=N[g.dataset.node];
+    const texts=[...g.querySelectorAll('text:not(.badge-t)')];
+    const maxw=Math.max(...texts.map(t=>t.getComputedTextLength()));
+    const pad=n.kind==='hub'?30:14;
+    const w=Math.ceil(maxw)+pad*2+(n.kind==='hub'?12:0);
+    const r=g.querySelector('rect');
+    const x=n.x-w/2; r.setAttribute('x',x); r.setAttribute('width',w);
+    if(n.kind==='hub'){
+      const tx=n.x+8; texts.forEach(t=>t.setAttribute('x',tx));
+      const b=g.querySelector('.badge'), bt=g.querySelector('.badge-t');
+      b.setAttribute('cx',x+2); bt.setAttribute('x',x+2);
+    }
+  });
+})();
+</script>
+</body>
+</html>
